@@ -1,12 +1,16 @@
 #include <string.h>
 #include <stdbool.h>
+#include <time.h>
 #include "window.h"
-#include "constants.h"
+#include "game.h"
 
 int main(int argc, char *argv[]){
     
     memset(&app, 0, sizeof(App));
     bool gameRunning = true;
+    int currentGameSpeed = ROAD_SPEED;
+    double gameInterval = 60.0;
+    time_t last_time = time(NULL);
 
     // initialise program window
     if ( initSDL() == -1 ) {
@@ -26,15 +30,28 @@ int main(int argc, char *argv[]){
 
     // main game loop
     while (gameRunning){
+
         while(SDL_PollEvent(&app.event)){
             if (app.event.type == SDL_QUIT){
                 gameRunning = false;
             }
         }
 
+        // time interval 
+        time_t current_time = time(NULL);
+
+        if ( difftime(current_time, last_time) >= gameInterval ) {
+            printf("10 seconds have passed at %f\n", gameInterval);
+            last_time = current_time;
+
+            // increase road speed
+            currentGameSpeed += 1;
+        }
+        // end time interval
+
         // animate road
-        road1.y += ROADSPEED;
-        road2.y += ROADSPEED;
+        road1.y += currentGameSpeed;
+        road2.y += currentGameSpeed;
 
         // check for bound and reanimate
         if ( road1.y >= SCREEN_HEIGHT ) {
