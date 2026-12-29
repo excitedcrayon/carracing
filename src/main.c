@@ -34,6 +34,7 @@ int main(int argc, char *argv[]){
     //loadBgMusic(&bgMusicOne, "audio/songs/chiptune-dubmood.mp3");
     loadBgRadio(tracklist, 5);
     int RADIO_INDEX = 0;
+    playBgRadio(RADIO_INDEX, tracklist);
 
     // load textures here
     SDL_Texture *roadTexture = loadTexture("images/road1.jpg");
