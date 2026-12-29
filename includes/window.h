@@ -3,11 +3,10 @@
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_image.h>
-#include <stdio.h>
 
 enum {
-    SCREEN_WIDTH = 800,
-    SCREEN_HEIGHT = 600
+    SCREEN_WIDTH = 700,
+    SCREEN_HEIGHT = 500
 };
 
 typedef struct {
@@ -21,8 +20,5 @@ typedef struct {
 extern App app;
 
 int initSDL(void);
-SDL_Texture *loadTexture(const char *path);
-void cleanupTexture(SDL_Texture *texture);
-void cleanupSDL(void);
 
 #endif // WINDOW_H
