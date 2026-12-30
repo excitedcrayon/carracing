@@ -3,6 +3,28 @@
 Top down racing game ported from a C++ SDL2 tutorial and duplicated purely in C and SDL2.
 [291226] - The project has deviated and I am just experimenting at this stage, adding various features until I am satisfied with SDL2.
 
+## Compiling and running
+To build the code and make an executable use the following command
+
+```text
+    make build
+```
+
+To execute the generated executable file (exec.o), use the following command
+```text
+    make run
+```
+
+Alternatively, you can run the file inside the root folder using
+```text
+    ./exec.o
+```
+
+To clean up the build file, you must use
+```text
+    make clean
+```
+
 ## Changelog
 ### 29 December 2026
 - https://github.com/user-attachments/assets/0ac6bd1a-0e36-467b-9a43-1bdbc6b2f977
