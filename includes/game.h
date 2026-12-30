@@ -9,8 +9,6 @@ enum {
     GAME_SPEED = 1,
     ROAD_SPEED = 1,
     ROAD_WIDTH = 400,
-    //PLAYER_CAR_WIDTH = 64,
-    //PLAYER_CAR_HEIGHT = 104,
     OFFSET = 5
 };
 

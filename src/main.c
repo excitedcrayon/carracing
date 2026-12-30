@@ -32,9 +32,17 @@ int main(int argc, char *argv[]){
     //Audio bgMusicOne = {0};
     // audio loading
     //loadBgMusic(&bgMusicOne, "audio/songs/chiptune-dubmood.mp3");
-    loadBgRadio(tracklist, 5);
+
+    // Player Car SFX
+    Audio playerCarSfx = {0};
+    loadAudio(&playerCarSfx, AUDIO_CHUNK, "audio/sfx/cruise.mp3");
+    playAudio(&playerCarSfx, AUDIO_CHUNK, PLAY_LOOP);
+
+    // Radio Music
+    loadTrackList(tracklist, TRACKLIST_COUNT, AUDIO_CHUNK);
     int RADIO_INDEX = 0;
-    playBgRadio(RADIO_INDEX, tracklist);
+    playTrackList(RADIO_INDEX, tracklist, AUDIO_CHUNK, PLAY_LOOP);
+
 
     // load textures here
     SDL_Texture *roadTexture = loadTexture("images/road1.jpg");
@@ -70,21 +78,21 @@ int main(int argc, char *argv[]){
                 printf("Key pressed: %s\n", SDL_GetKeyName(app.event.key.keysym.sym));
                 // handle key events
                 switch ( app.event.key.keysym.sym ) {
+                    case SDLK_r:
+                        RADIO_INDEX = (RADIO_INDEX + 1) % TRACKLIST_COUNT;
+                        playTrackList(RADIO_INDEX, tracklist, AUDIO_CHUNK, PLAY_LOOP);
+                        break;
+                    case SDLK_q:
+                        game.gameRunning = false;
+                        SDL_Quit();
                     case SDLK_SPACE:
-                        RADIO_INDEX = (RADIO_INDEX + 1) % 5;
-                        playBgRadio(RADIO_INDEX, tracklist);
+                        game.currentGameSpeed += 20;
                         break;
                 }
-            }
+            } 
         }
 
-        // play bg music
-        //playBgMusic(&bgMusicOne);
-        //playBgRadio(RADIO_INDEX, tracklist);
-        
-
-        // time interval 
-        //time_t current_time = time(NULL);
+        /*
         game.current_time = time(NULL);
 
         if ( difftime(game.current_time, game.last_time) >= game.gameInterval ) {
@@ -92,9 +100,28 @@ int main(int argc, char *argv[]){
             game.last_time = game.current_time;
 
             // increase road speed
-            //game.currentGameSpeed += 1;
+            game.currentGameSpeed += 100;
         }
         // end time interval
+        */
+
+        // continous steering while keys pressed
+        const Uint8* keystates = SDL_GetKeyboardState(NULL);
+
+        if ( keystates[SDL_SCANCODE_UP] ) {
+            game.currentGameSpeed = GAME_SPEED * 5;
+            playerCar.y = SCREEN_HEIGHT - (PLAYER_CAR_HEIGHT + (OFFSET * 5));
+        }
+        if ( keystates[SDL_SCANCODE_DOWN] ) {
+            game.currentGameSpeed = GAME_SPEED;
+            playerCar.y = SCREEN_HEIGHT - (PLAYER_CAR_HEIGHT + OFFSET);
+        }
+        if ( keystates[SDL_SCANCODE_RIGHT] ) {
+            playerCar.x += OFFSET;
+        }
+        if ( keystates[SDL_SCANCODE_LEFT] ) {
+            playerCar.x -= OFFSET;
+        }
 
         // animate road based on gamespeed
         road1.y += game.currentGameSpeed;
@@ -118,6 +145,9 @@ int main(int argc, char *argv[]){
         SDL_RenderCopy(app.renderer, playerCarTexture, NULL, &playerCar);
 
         SDL_RenderPresent(app.renderer);
+
+        // temp cap
+        SDL_Delay(16);
     }
 
     // destroy textures here
@@ -125,8 +155,9 @@ int main(int argc, char *argv[]){
     cleanupTexture(playerCarTexture);
 
     // destroy mix resources
-    //cleanupAudio(&bgMusicOne);
-    cleanupRadio(tracklist, 5);
+    cleanUpAudio(&playerCarSfx);
+    cleanUpTrackList(tracklist, TRACKLIST_COUNT);
+    closeAudioSystem();
 
     // clean up resources when program exists
     cleanupSDL();

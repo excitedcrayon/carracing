@@ -7,9 +7,12 @@ typedef struct {
     int trackId;
     const char *trackName;
     const char *path;
-    Mix_Music *track;
+    Mix_Music *trackMusic;
+    Mix_Chunk *trackChunks;
 } Radio;
 
-extern Radio tracklist[5];
+#define TRACKLIST_COUNT 5
+
+extern Radio tracklist[TRACKLIST_COUNT];
 
 #endif // RADIO_H
