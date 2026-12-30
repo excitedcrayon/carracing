@@ -2,6 +2,7 @@
 
 Top down racing game ported from a C++ SDL2 tutorial and duplicated purely in C and SDL2.
 [291226] - The project has deviated and I am just experimenting at this stage, adding various features until I am satisfied with SDL2.
+[311226] - The project is bare minimum, lacking collision detection and enemy generation but that was been done so far is a good foundation to build upon and scale, should I decide to revisit the priject once again.
 
 ## Compiling and running
 To build the code and make an executable use the following command
