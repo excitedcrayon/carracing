@@ -29,10 +29,6 @@ int main(int argc, char *argv[]){
     }
 
     // audio instances | always load after initialising video and audio
-    //Audio bgMusicOne = {0};
-    // audio loading
-    //loadBgMusic(&bgMusicOne, "audio/songs/chiptune-dubmood.mp3");
-
     // Player Car SFX
     Audio playerCarSfx = {0};
     loadAudio(&playerCarSfx, AUDIO_CHUNK, "audio/sfx/cruise.mp3");
@@ -42,7 +38,6 @@ int main(int argc, char *argv[]){
     loadTrackList(tracklist, TRACKLIST_COUNT, AUDIO_CHUNK);
     int RADIO_INDEX = 0;
     playTrackList(RADIO_INDEX, tracklist, AUDIO_CHUNK, PLAY_LOOP);
-
 
     // load textures here
     SDL_Texture *roadTexture = loadTexture("images/road1.jpg");
@@ -75,7 +70,9 @@ int main(int argc, char *argv[]){
             if (app.event.type == SDL_QUIT){
                 game.gameRunning = false;
             } else if (app.event.type == SDL_KEYDOWN && app.event.key.repeat == 0) {
+
                 printf("Key pressed: %s\n", SDL_GetKeyName(app.event.key.keysym.sym));
+                
                 // handle key events
                 switch ( app.event.key.keysym.sym ) {
                     case SDLK_r:
@@ -85,8 +82,7 @@ int main(int argc, char *argv[]){
                     case SDLK_q:
                         game.gameRunning = false;
                         SDL_Quit();
-                    case SDLK_SPACE:
-                        game.currentGameSpeed += 20;
+                    default:
                         break;
                 }
             } 
